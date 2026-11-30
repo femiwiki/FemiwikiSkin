@@ -1,0 +1,17 @@
+{
+	"@metadata": {
+		"authors": [
+			"Jimkats"
+		]
+	},
+	"skin-femiwiki-page-menu-tooltip": "Μενού",
+	"skin-femiwiki-main-menu-tooltip": "Κύριο μενού",
+	"skin-femiwiki-jump-to-content": "Μετάβαση στο περιεχόμενο",
+	"skin-femiwiki-toc-top": "Κορυφή",
+	"skin-femiwiki-toc-close": "Κλείσιμο του πίνακα περιεχομένων",
+	"skin-femiwiki-pin-hide": "Απόκρυψη",
+	"skin-femiwiki-pin-show": "Μετακίνηση στο πλάι",
+	"skin-femiwiki-search-close": "Κλείσιμο αναζήτησης",
+	"skin-femiwiki-special-nav-label": "Σχετικές σελίδες",
+	"skin-femiwiki-special-nav-close": "Κλείσιμο των σχετικών σελίδων"
+}
