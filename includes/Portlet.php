@@ -11,6 +11,7 @@ use MediaWiki\MediaWikiServices;
 use MediaWiki\Title\Title;
 use SkinTemplate;
 use SpecialPage;
+use Wikimedia\ArrayUtils\ArrayUtils;
 
 /**
  * Adds the skin's own items and icons to the menus. SkinFemiwiki calls it once every hook has
@@ -176,7 +177,7 @@ class Portlet {
 
 		$personalUrls = $links['user-menu'] ?? [];
 		if ( $skin->getUser()->isRegistered() && array_key_exists( 'preferences', $personalUrls ) ) {
-			$personalUrls = wfArrayInsertAfter( $personalUrls, $insertUrls, 'preferences' );
+			$personalUrls = ArrayUtils::insertAfter( $personalUrls, $insertUrls, 'preferences' );
 		} else {
 			$personalUrls = array_merge( $personalUrls, $insertUrls );
 		}
