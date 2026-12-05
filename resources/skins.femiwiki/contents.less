@@ -271,6 +271,11 @@ body .mw-notification-area {
 				padding-inline-start: 0.5rem;
 			}
 
+			// Only the first edit link takes the free space, so the rest stay beside it
+			> a:not(.mw-section-share) ~ a:not(.mw-section-share) {
+				margin-inline-start: 0;
+			}
+
 			> a.mw-section-share {
 				order: 1;
 				margin-inline-start: 0;
