@@ -285,6 +285,19 @@ body .mw-notification-area {
 		}
 	}
 
+	// With a mouse, the share icon shows only over its heading or with the keyboard on it.
+	// Touch screens keep it shown.
+	@media (hover: hover) {
+		.mw-heading a.mw-section-share {
+			opacity: 0;
+		}
+
+		.mw-heading:hover a.mw-section-share,
+		.mw-heading:focus-within a.mw-section-share {
+			opacity: 1;
+		}
+	}
+
 	// Break very long mathjax expression
 	.mathjax-wrapper {
 		display: inline-block;
