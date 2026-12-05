@@ -2,6 +2,20 @@
 
 Versions and bullets are arranged chronologically from latest to oldest.
 
+## [6.5.0](https://github.com/femiwiki/FemiwikiSkin/compare/v6.4.0...v6.5.0) (2026-12-05)
+
+
+### Features
+
+* **i18n:** Localisation updates from https://translatewiki.net. ([#1258](https://github.com/femiwiki/FemiwikiSkin/issues/1258)) ([2c48402](https://github.com/femiwiki/FemiwikiSkin/commit/2c484023472bf30bdfe66869a3014a3e5479e3aa))
+* show the section share link as an icon after the heading ([#1270](https://github.com/femiwiki/FemiwikiSkin/issues/1270)) ([610b040](https://github.com/femiwiki/FemiwikiSkin/commit/610b040628dbd5b93e079ae5d9f336fb3040ff54))
+* style the earned percentage of achievements like their timestamps ([#1266](https://github.com/femiwiki/FemiwikiSkin/issues/1266)) ([00a7ce8](https://github.com/femiwiki/FemiwikiSkin/commit/00a7ce8aea1c4595b29fd6a463df8016ec2f4d64))
+
+
+### Bug Fixes
+
+* let long English words and inline code wrap on narrow screens ([#1256](https://github.com/femiwiki/FemiwikiSkin/issues/1256)) ([e88faad](https://github.com/femiwiki/FemiwikiSkin/commit/e88faadf604fd4bb5c7b9f555b53ddeee73665a3))
+
 ## [6.4.0](https://github.com/femiwiki/FemiwikiSkin/compare/v6.3.0...v6.4.0) (2026-11-21)
 
 
