@@ -275,6 +275,14 @@ body .mw-notification-area {
 			margin-inline-start: 1em;
 			margin-inline-end: 0;
 		}
+
+		// $wgEnableSectionShare: a link icon in place of the text, which stays for screen readers
+		a.mw-section-share {
+			.cdx-mixin-css-icon( @cdx-icon-link, currentcolor, @size-icon-small, false, @background-position-base, middle );
+			overflow: hidden;
+			white-space: nowrap;
+			text-indent: 100%;
+		}
 	}
 
 	// Break very long mathjax expression
