@@ -34,6 +34,8 @@ config:
   DefaultRobotPolicy: noindex,nofollow
   # As on femiwiki.com, the footer link switches the page to dark mode.
   DarkModeTogglePosition: footer
+  # As on femiwiki.com, section headings get a share button (MediaWiki 1.47).
+  EnableSectionShare: true
   WikvenRepositories:
     # The commit femiwiki/docker-mediawiki installs.
     DarkMode:
