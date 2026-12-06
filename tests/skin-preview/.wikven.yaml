@@ -38,4 +38,4 @@ config:
     # The commit femiwiki/docker-mediawiki installs.
     DarkMode:
       repository: https://gerrit.wikimedia.org/r/mediawiki/extensions/DarkMode
-      commit: 690696a3ad8953ccf050675dcb2148401e64a93d
+      commit: 0f5a047ea67960ee5519506c8c6c62f42ad8f707
