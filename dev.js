@@ -5,7 +5,7 @@ import path from "node:path";
 import downloader from "nodejs-file-downloader";
 import unzipper from "unzipper";
 
-const mediaWikiVersion = "1.46.2";
+const mediaWikiVersion = "1.47.0";
 // The last FrankenPHP release that bundles PHP 8.3 (8.3.14), the PHP minor
 // production runs. Later releases bundle PHP 8.4 or newer.
 const frankenPhpVersion = "1.3.2";
