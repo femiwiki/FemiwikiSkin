@@ -233,26 +233,49 @@ body .mw-notification-area {
 		display: none;
 	}
 
-	// Section edit link on the heading line.
+	// Section edit link on the heading line. The links of .mw-editsection join the flex row:
+	// the share icon right after the heading, the edit link at the far end.
 	.mw-heading {
-		position: relative;
-		// Narrows beside floats like the heading inside it.
-		display: flow-root;
+		// A flex container also narrows beside floats like the heading inside it.
+		display: flex;
+		align-items: center;
+		column-gap: 0.5rem;
 		margin: 3.8rem 0 1.6rem;
 
 		> :is(h1, h2, h3, h4, h5, h6) {
+			min-width: 0;
 			margin: 0;
+			// The row draws the line instead, under the links too
+			border-bottom: 0;
 		}
 
-		&:has(> .mw-editsection) > :is(h1, h2, h3, h4, h5, h6) {
-			padding-right: 8rem;
+		&.mw-heading2 {
+			border-bottom: 0.2rem double @color-primary2;
+		}
+
+		&.mw-heading3 {
+			border-bottom: 1px solid @color-primary2;
+		}
+
+		&.mw-heading4 {
+			border-bottom: 1px dotted @color-primary2;
 		}
 
 		> .mw-editsection {
-			position: absolute;
-			top: 50%;
-			right: 0;
-			transform: translateY(-50%);
+			display: contents;
+
+			> a {
+				order: 2;
+				flex-shrink: 0;
+				margin-inline-start: auto;
+				padding-inline-start: 0.5rem;
+			}
+
+			> a.mw-section-share {
+				order: 1;
+				margin-inline-start: 0;
+				padding-inline-start: 0;
+			}
 		}
 	}
 
@@ -274,6 +297,27 @@ body .mw-notification-area {
 			font-size: 0.75rem;
 			margin-inline-start: 1em;
 			margin-inline-end: 0;
+		}
+
+		// $wgEnableSectionShare: a link icon in place of the text, which stays for screen readers
+		a.mw-section-share {
+			.cdx-mixin-css-icon( @cdx-icon-link, currentcolor, @size-icon-small, false, @background-position-base, middle );
+			overflow: hidden;
+			white-space: nowrap;
+			text-indent: 100%;
+		}
+	}
+
+	// With a mouse, the share icon shows only over its heading or with the keyboard on it.
+	// Touch screens keep it shown.
+	@media (hover: hover) {
+		.mw-heading a.mw-section-share {
+			opacity: 0;
+		}
+
+		.mw-heading:hover a.mw-section-share,
+		.mw-heading:focus-within a.mw-section-share {
+			opacity: 1;
 		}
 	}
 
