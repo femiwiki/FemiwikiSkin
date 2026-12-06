@@ -76,7 +76,7 @@ jobs:
             tests/skin-preview/.wikven.yaml
 
       - if: env.BASE != ''
-        uses: chaotic-ground/wikven/actions/bake@4045b38ef5ffc71ca0a473bdde33e01fc39be2c2 # v1.4.0
+        uses: chaotic-ground/wikven/actions/bake@9ddcfa222742894229284866b501230d2c78bbce # v1.5.0
         with:
           source: tests/skin-preview
           output: preview/${{ env.BASE }}
@@ -92,7 +92,7 @@ jobs:
             yq -i '.config.WikvenRepositories.Femiwiki = {"tarball": strenv(URL), "sha256": strenv(SUM)}' \
             tests/skin-preview/.wikven.yaml
 
-      - uses: chaotic-ground/wikven/actions/bake@4045b38ef5ffc71ca0a473bdde33e01fc39be2c2 # v1.4.0
+      - uses: chaotic-ground/wikven/actions/bake@9ddcfa222742894229284866b501230d2c78bbce # v1.5.0
         with:
           source: tests/skin-preview
           output: preview/${{ env.HEAD }}
