@@ -8,12 +8,8 @@
 	background-color: @background-color-diff-removed;
 }
 
-// jquery.confirmable (used by Thanks) keeps its question and buttons on one
-// line and clips what does not fit. In the narrow diff header on phones this
-// pushed the confirm and cancel buttons out of sight, so nobody could thank.
-// Let the question wrap like the rest of the header. This drops the slide
-// animation here: the link and the question are shown and hidden by the
-// `hidden` class instead of by width and margin.
+// Thanks confirmation is one unbroken line (jquery.confirmable); on phones its
+// buttons left the narrow diff header. Let it wrap, without the slide animation.
 .diff-title {
 	.jquery-confirmable-wrapper,
 	.jquery-confirmable-interface {
