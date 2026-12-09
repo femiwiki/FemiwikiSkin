@@ -7,3 +7,25 @@
 .diff-deletedline.diff-deletedline {
 	background-color: @background-color-diff-removed;
 }
+
+// jquery.confirmable (used by Thanks) keeps its question and buttons on one
+// line and clips what does not fit. In the narrow diff header on phones this
+// pushed the confirm and cancel buttons out of sight, so nobody could thank.
+// Let the question wrap like the rest of the header. This drops the slide
+// animation here: the link and the question are shown and hidden by the
+// `hidden` class instead of by width and margin.
+.diff-title {
+	.jquery-confirmable-wrapper,
+	.jquery-confirmable-interface {
+		display: inline;
+		white-space: normal;
+	}
+
+	.jquery-confirmable-element.hidden {
+		display: none;
+	}
+
+	.jquery-confirmable-element:not( .hidden ) + .jquery-confirmable-interface {
+		display: none;
+	}
+}
