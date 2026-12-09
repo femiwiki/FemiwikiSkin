@@ -1,0 +1,12 @@
+// Core keeps the question and buttons on one unbroken line, which pushed the Thanks
+// buttons off narrow screens. Let it wrap, without the slide animation.
+.jquery-confirmable-wrapper.jquery-confirmable-wrapper,
+.jquery-confirmable-interface.jquery-confirmable-interface {
+	display: inline;
+	white-space: normal;
+}
+
+.jquery-confirmable-element.hidden,
+.jquery-confirmable-element:not(.hidden) + .jquery-confirmable-interface {
+	display: none;
+}
