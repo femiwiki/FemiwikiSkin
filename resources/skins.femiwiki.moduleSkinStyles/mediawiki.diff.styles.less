@@ -7,21 +7,3 @@
 .diff-deletedline.diff-deletedline {
 	background-color: @background-color-diff-removed;
 }
-
-// Thanks confirmation is one unbroken line (jquery.confirmable); on phones its
-// buttons left the narrow diff header. Let it wrap, without the slide animation.
-.diff-title {
-	.jquery-confirmable-wrapper,
-	.jquery-confirmable-interface {
-		display: inline;
-		white-space: normal;
-	}
-
-	.jquery-confirmable-element.hidden {
-		display: none;
-	}
-
-	.jquery-confirmable-element:not(.hidden) + .jquery-confirmable-interface {
-		display: none;
-	}
-}
