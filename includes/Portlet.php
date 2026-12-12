@@ -265,7 +265,7 @@ class Portlet {
 			if ( !isset( $links['associated-pages'][$key] ) || !$relatedTitle ) {
 				continue;
 			}
-			[ $name, $subpage ] = $factory->resolveAlias( $relatedTitle->getDBkey() );
+			[ $name, $subpage ] = $this->specialPageFactory->resolveAlias( $relatedTitle->getDBkey() );
 			$icon = self::SPECIAL_TAB_ICONS[$subpage === null ? $name : "$name/$subpage"] ?? null;
 			if ( $icon === null ) {
 				continue;
