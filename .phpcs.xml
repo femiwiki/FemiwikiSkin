@@ -2,6 +2,14 @@
 <ruleset>
 	<rule ref="./vendor/mediawiki/mediawiki-codesniffer/MediaWiki" />
 	<rule ref="./vendor/phpcompatibility/php-compatibility/PHPCompatibility" />
+	<!-- Services are injected (extension.json "services"), never fetched from the global container -->
+	<rule ref="SlevomatCodingStandard.PHP.ForbiddenClasses">
+		<properties>
+			<property name="forbiddenClasses" type="array">
+				<element key="MediaWiki\MediaWikiServices" value="null" />
+			</property>
+		</properties>
+	</rule>
 	<config name="testVersion" value="8.0-8.1" />
 	<file>.</file>
 	<arg name="extensions" value="php,php5,inc" />

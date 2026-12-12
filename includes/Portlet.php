@@ -7,7 +7,7 @@ use MediaWiki\Extension\Notifications\Controller\NotificationController;
 use MediaWiki\Extension\Notifications\NotifUser;
 use MediaWiki\Extension\Notifications\SeenTime;
 use MediaWiki\Html\Html;
-use MediaWiki\MediaWikiServices;
+use MediaWiki\SpecialPage\SpecialPageFactory;
 use MediaWiki\Title\Title;
 use SkinTemplate;
 use SpecialPage;
@@ -18,6 +18,16 @@ use Wikimedia\ArrayUtils\ArrayUtils;
  * changed the menus, so that the items extensions add are treated alike whatever their load order.
  */
 class Portlet {
+
+	/**
+	 * @param SpecialPageFactory $specialPageFactory
+	 * @param mixed $mobileContext The MobileFrontend.Context service, or null without MobileFrontend
+	 */
+	public function __construct(
+		private readonly SpecialPageFactory $specialPageFactory,
+		private readonly mixed $mobileContext
+	) {
+	}
 
 	/**
 	 * Codex icons for menu items, by the item's `id`, its `icon` or its key.
@@ -155,12 +165,7 @@ class Portlet {
 	 * Add a "MobileOptions" item to the user toolbar ('personal URLs').
 	 */
 	private function addMobileOptions( SkinTemplate $skin, array &$links ): void {
-		if ( !ExtensionRegistry::getInstance()->isLoaded( 'MobileFrontend' ) ) {
-			return;
-		}
-
-		$context = MediaWikiServices::getInstance()->getService( 'MobileFrontend.Context' );
-		if ( !$context->shouldDisplayMobileView() ) {
+		if ( !$this->mobileContext || !$this->mobileContext->shouldDisplayMobileView() ) {
 			return;
 		}
 
@@ -248,8 +253,7 @@ class Portlet {
 			return;
 		}
 
-		$factory = MediaWikiServices::getInstance()->getSpecialPageFactory();
-		$special = $factory->getPage( $title->getText() );
+		$special = $this->specialPageFactory->getPage( $title->getText() );
 		if ( $special === null ) {
 			return;
 		}
@@ -261,7 +265,7 @@ class Portlet {
 			if ( !isset( $links['associated-pages'][$key] ) || !$relatedTitle ) {
 				continue;
 			}
-			[ $name, $subpage ] = $factory->resolveAlias( $relatedTitle->getDBkey() );
+			[ $name, $subpage ] = $this->specialPageFactory->resolveAlias( $relatedTitle->getDBkey() );
 			$icon = self::SPECIAL_TAB_ICONS[$subpage === null ? $name : "$name/$subpage"] ?? null;
 			if ( $icon === null ) {
 				continue;
