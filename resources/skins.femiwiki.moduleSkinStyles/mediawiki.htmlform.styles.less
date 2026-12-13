@@ -1,8 +1,7 @@
 @import "../variables.less";
 
-// Table forms such as Special:Upload put each label in a column beside its field. A field's own
-// width (an input's size, a select's longest option, a textarea's cols) then pushes the table and
-// its fieldset past a phone screen, so there each label goes above its field instead.
+// In table forms such as Special:Upload, wide fields (a select's longest option, an input's size)
+// push the label column and the fieldset past a phone screen, so there labels go above fields.
 @media (max-width: @max-width-breakpoint-mobile) {
 	.mw-htmlform {
 		fieldset {
