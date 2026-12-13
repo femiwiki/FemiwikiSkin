@@ -185,6 +185,7 @@
       "+mediawiki.action.view.filepage": "skins.femiwiki.moduleSkinStyles/mediawiki.action.view.filepage.less",
       "+mediawiki.diff.styles": "skins.femiwiki.moduleSkinStyles/mediawiki.diff.styles.less",
       "+mediawiki.feedlink": "skins.femiwiki.moduleSkinStyles/mediawiki.feedlink.less",
+      "+mediawiki.htmlform.styles": "skins.femiwiki.moduleSkinStyles/mediawiki.htmlform.styles.less",
       "+mediawiki.pulsatingdot": "skins.femiwiki.moduleSkinStyles/mediawiki.pulsatingdot.less",
       "+mediawiki.rcfilters.filters.base.styles": "skins.femiwiki.moduleSkinStyles/mediawiki.rcfilters.filters.base.styles.less",
       "+mediawiki.rcfilters.filters.ui": "skins.femiwiki.moduleSkinStyles/mediawiki.rcfilters.filters.ui.less",
