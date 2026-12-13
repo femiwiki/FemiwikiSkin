@@ -1,0 +1,51 @@
+@import "../variables.less";
+
+// Table forms such as Special:Upload put each label in a column beside its field. A field's own
+// width (an input's size, a select's longest option, a textarea's cols) then pushes the table and
+// its fieldset past a phone screen, so there each label goes above its field instead.
+@media (max-width: @max-width-breakpoint-mobile) {
+	.mw-htmlform {
+		fieldset {
+			// A fieldset grows to its content's min-content width by default
+			min-width: 0;
+		}
+
+		table:not(.mw-htmlform-matrix) {
+			&,
+			> tbody,
+			> tbody > tr,
+			> tbody > tr > td {
+				display: block;
+			}
+
+			> tbody > tr > td {
+				border: 0;
+				padding-left: 0;
+				padding-right: 0;
+
+				// Cells of fields without a label, which core hides in a table of such fields only
+				&:empty,
+				&.mw-label:has(> label:empty) {
+					display: none;
+				}
+			}
+
+			&.mw-htmlform-nolabel > tbody > tr > td.mw-label {
+				display: none;
+			}
+
+			> tbody > tr + tr {
+				margin-top: 0.5rem;
+			}
+
+			td.mw-input {
+				input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+				select,
+				textarea {
+					box-sizing: border-box;
+					width: 100%;
+				}
+			}
+		}
+	}
+}
