@@ -241,7 +241,10 @@
       ]
     },
     "SmallElements": {
-      "class": "MediaWiki\\Skins\\Femiwiki\\HookHandler\\SmallElements"
+      "class": "MediaWiki\\Skins\\Femiwiki\\HookHandler\\SmallElements",
+      "services": [
+        "UserOptionsLookup"
+      ]
     },
     "Width": {
       "class": "MediaWiki\\Skins\\Femiwiki\\HookHandler\\Width"
@@ -254,6 +257,14 @@
     "femiwiki": {
       "displayname": "Femiwiki",
       "class": "MediaWiki\\Skins\\Femiwiki\\SkinFemiwiki",
+      "services": [
+        "UserOptionsLookup",
+        "ContentLanguage",
+        "SpecialPageFactory"
+      ],
+      "optional_services": [
+        "MobileFrontend.Context"
+      ],
       "args": [
         {
           "name": "femiwiki",

@@ -2,13 +2,19 @@
 
 namespace MediaWiki\Skins\Femiwiki\HookHandler;
 
-use MediaWiki\MediaWikiServices;
 use MediaWiki\Skins\Femiwiki\Constants;
+use MediaWiki\User\Options\UserOptionsLookup;
 
 class SmallElements implements
 	\MediaWiki\Preferences\Hook\GetPreferencesHook,
 	\MediaWiki\Hook\OutputPageBodyAttributesHook
 	{
+
+	public function __construct(
+		private readonly UserOptionsLookup $userOptionsLookup
+	) {
+	}
+
 	/**
 	 * @inheritDoc
 	 */
@@ -44,11 +50,10 @@ class SmallElements implements
 		$user = $sk->getUser();
 		$registered = $user->isRegistered();
 		$config = $sk->getConfig();
-		$userOptionsLookup = MediaWikiServices::getInstance()->getUserOptionsLookup();
 
 		if (
 			( !$registered && $config->get( Constants::CONFIG_KEY_SMALL_ELEMENTS_FOR_ANONYMOUS_USER ) )
-			|| ( $registered && !$userOptionsLookup->getBoolOption( $user, Constants::PREF_KEY_LARGER_ELEMENTS ) )
+			|| ( $registered && !$this->userOptionsLookup->getBoolOption( $user, Constants::PREF_KEY_LARGER_ELEMENTS ) )
 			) {
 			$bodyAttrs['class'] ??= '';
 			$bodyAttrs['class'] .= ' fw-legacy-small-elements';

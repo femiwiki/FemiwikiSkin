@@ -2,7 +2,9 @@
 
 namespace MediaWiki\Skins\Femiwiki;
 
-use MediaWiki\MediaWikiServices;
+use MediaWiki\Language\Language;
+use MediaWiki\SpecialPage\SpecialPageFactory;
+use MediaWiki\User\Options\UserOptionsLookup;
 use OOUI\ButtonWidget;
 use OutputPage;
 use SkinMustache;
@@ -26,13 +28,30 @@ class SkinFemiwiki extends SkinMustache {
 	private const ACCOUNT_ACTION_IDS = [ 'pt-createaccount', 'pt-login', 'pt-login-private' ];
 
 	/**
+	 * @param UserOptionsLookup $userOptionsLookup
+	 * @param Language $contentLanguage
+	 * @param SpecialPageFactory $specialPageFactory
+	 * @param mixed $mobileContext The MobileFrontend.Context service, or null without MobileFrontend
+	 * @param array $options
+	 */
+	public function __construct(
+		private readonly UserOptionsLookup $userOptionsLookup,
+		private readonly Language $contentLanguage,
+		private readonly SpecialPageFactory $specialPageFactory,
+		private readonly mixed $mobileContext,
+		array $options
+	) {
+		parent::__construct( $options );
+	}
+
+	/**
 	 * @inheritDoc
 	 */
 	public function getDefaultModules() {
 		$user = $this->getUser();
 		$registered = $user->isRegistered();
 		$config = $this->getConfig();
-		$userOptionsLookup = MediaWikiServices::getInstance()->getUserOptionsLookup();
+		$userOptionsLookup = $this->userOptionsLookup;
 
 		if ( $this->shouldShowShare() ) {
 			$this->options['scripts'][] = 'skins.femiwiki.share';
@@ -123,7 +142,7 @@ class SkinFemiwiki extends SkinMustache {
 	 */
 	protected function runOnSkinTemplateNavigationHooks( SkinTemplate $skin, &$content_navigation ) {
 		parent::runOnSkinTemplateNavigationHooks( $skin, $content_navigation );
-		( new Portlet() )->processNavigation( $skin, $content_navigation );
+		$this->newPortlet()->processNavigation( $skin, $content_navigation );
 		if ( isset( $content_navigation['views']['history'] ) ) {
 			$this->historyItem = $content_navigation['views']['history'];
 			unset( $content_navigation['views']['history'] );
@@ -138,7 +157,7 @@ class SkinFemiwiki extends SkinMustache {
 	public function buildSidebar() {
 		if ( $this->processedSidebar === null ) {
 			$sidebar = parent::buildSidebar();
-			( new Portlet() )->processSidebar( $sidebar );
+			$this->newPortlet()->processSidebar( $sidebar );
 			$this->processedSidebar = $sidebar;
 		}
 		return $this->processedSidebar;
@@ -256,7 +275,7 @@ class SkinFemiwiki extends SkinMustache {
 		$pageLang = $this->getOutput()->getLanguage();
 		$pageLangCode = $pageLang->getHtmlCode();
 		$pageLangDir = $pageLang->getDir();
-		$contLang = MediaWikiServices::getInstance()->getContentLanguage();
+		$contLang = $this->contentLanguage;
 		if (
 			$pageLangCode !== $contLang->getHtmlCode() ||
 			$pageLangDir !== $contLang->getDir()
@@ -268,6 +287,10 @@ class SkinFemiwiki extends SkinMustache {
 			return " lang=\"$escPageLang\" dir=\"$escPageDir\"";
 		}
 		return '';
+	}
+
+	private function newPortlet(): Portlet {
+		return new Portlet( $this->specialPageFactory, $this->mobileContext );
 	}
 
 	private static function getIconId( string $menuName, string $itemKey ): string {
@@ -286,7 +309,7 @@ class SkinFemiwiki extends SkinMustache {
 	 */
 	private function addPinnedClasses( OutputPage $out ): void {
 		$user = $this->getUser();
-		$userOptionsLookup = MediaWikiServices::getInstance()->getUserOptionsLookup();
+		$userOptionsLookup = $this->userOptionsLookup;
 		foreach ( Constants::PINNED_CLIENTPREFS as $option => $clientPref ) {
 			$pinned = !$user->isNamed() || $userOptionsLookup->getBoolOption( $user, $option );
 			$out->addHtmlClasses( $clientPref . '-clientpref-' . ( $pinned ? '1' : '0' ) );
