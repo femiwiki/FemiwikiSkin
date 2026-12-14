@@ -229,6 +229,7 @@
     "OOUI\\FemiwikiTheme": "includes/FemiwikiTheme.php"
   },
   "Hooks": {
+    "GetLinkColours": "default",
     "HtmlPageLinkRendererBegin": "default",
     "SkinPageReadyConfig": "default",
     "GetPreferences": ["SmallElements", "Pinning"],
