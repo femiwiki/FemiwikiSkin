@@ -2,6 +2,19 @@
 
 Versions and bullets are arranged chronologically from latest to oldest.
 
+## [6.6.0](https://github.com/femiwiki/FemiwikiSkin/compare/v6.5.0...v6.6.0) (2026-12-14)
+
+
+### Features
+
+* **i18n:** Localisation updates from https://translatewiki.net. ([#1286](https://github.com/femiwiki/FemiwikiSkin/issues/1286)) ([a56d9f7](https://github.com/femiwiki/FemiwikiSkin/commit/a56d9f763c9bbb24a58441533fca2bb4ccf2d04f))
+
+
+### Bug Fixes
+
+* add the fw-link class to links in Parsoid output ([#1287](https://github.com/femiwiki/FemiwikiSkin/issues/1287)) ([8eb756c](https://github.com/femiwiki/FemiwikiSkin/commit/8eb756c3acf8ed9d76c333b4daa52265951434ff))
+* stack table form labels above their fields on phones ([#1283](https://github.com/femiwiki/FemiwikiSkin/issues/1283)) ([4361e73](https://github.com/femiwiki/FemiwikiSkin/commit/4361e73b7e6976a0499049608eec48563895c7b4))
+
 ## [6.5.0](https://github.com/femiwiki/FemiwikiSkin/compare/v6.4.0...v6.5.0) (2026-12-09)
 
 
