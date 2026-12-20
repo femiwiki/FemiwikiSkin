@@ -430,6 +430,17 @@ body.mw-hide-empty-elt .mw-empty-elt {
 	width: fit-content;
 	max-width: 100%;
 	overflow-x: auto;
+	// A shadow on a side that has more to scroll to; the covers move with the content and hide it
+	// at either end
+	background:
+		linear-gradient(to right, @background-color-base 30%, transparent) left /
+			3rem 100% no-repeat local,
+		linear-gradient(to left, @background-color-base 30%, transparent) right /
+			3rem 100% no-repeat local,
+		linear-gradient(to right, rgba(128, 128, 128, 0.35), transparent) left /
+			0.75rem 100% no-repeat scroll,
+		linear-gradient(to left, rgba(128, 128, 128, 0.35), transparent) right /
+			0.75rem 100% no-repeat scroll;
 }
 
 // 100vw counts a classic scrollbar, which would let those tables reach under it and scroll the page
