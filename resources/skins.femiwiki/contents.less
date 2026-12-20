@@ -387,38 +387,59 @@ body.mw-hide-empty-elt .mw-empty-elt {
 	.parser-output();
 }
 
-// Tables of the article and of its preview, but not of the editing surface. A table that places
-// itself with a margin, a float or align is left where its author put it.
+// Tables of the article (not of the editing surface), unless placed by their author. A classless
+// table qualifies only if its own border, background or width would not stretch over the margins.
+.mw-body .mw-parser-output > table.wikitable,
 .mw-body
 	.mw-parser-output
-	> table.wikitable:not(.ve-ce-branchNode):not([style*="margin"]):not(
-		[style*="float"]
-	):not([align]) {
-	// The text column is centred, so the page margin is half of what is left of the screen.
-	@bleed: ~"calc(50vw - 50%)";
-	.bleedingTable(@bleed; @bleed);
+	> table:not([class]):not([width]):not([border]):not([style*="border"]):not(
+		[style*="background"]
+	):not([style*="width"]) {
+	&:not(.ve-ce-branchNode):not([style*="margin"]):not([style*="float"]):not(
+			[align]
+		) {
+		// The text column is centred, so the page margin is half of what is left of the screen.
+		@bleed: ~"calc(50vw - 50%)";
+		.bleedingTable(@bleed; @bleed);
 
-	// A ToC column or the special page links take the left margin. The column is centred until the
-	// left track needs more than its half (toc.less), then the right margin is all that is left.
-	@media screen and (min-width: @min-width-breakpoint-desktop) {
-		.fw-toc-pinned-clientpref-1 body:not(.fw-wide-content) .fw-page-has-toc &,
-		.fw-page-has-special-nav & {
-			@bleed-right: ~"min(@{bleed}, 100vw - 100% - @{content-horizontal-padding} - @{toc-width} - @{toc-column-gap} * 2)";
-			margin-left: 0;
-			margin-right: ~"calc(-1 * @{bleed-right})";
-			padding-left: 0;
-			padding-right: @bleed-right;
+		&:not([class]) {
+			.scrollShadows();
 		}
 
-		// A gadget, such as the bookflap one, can take the right margin with #fw-page-aside.
-		.fw-aside-pinned-clientpref-1
-			body:not(.fw-wide-content)
-			.fw-page:has(> .fw-page-aside:not(:empty))
-			& {
-			margin-right: 0;
-			padding-right: 0;
+		// A ToC column or the special page links take the left margin. The column is centred until the
+		// left track needs more than its half (toc.less), then the right margin is all that is left.
+		@media screen and (min-width: @min-width-breakpoint-desktop) {
+			.fw-toc-pinned-clientpref-1 body:not(.fw-wide-content) .fw-page-has-toc &,
+			.fw-page-has-special-nav & {
+				@bleed-right: ~"min(@{bleed}, 100vw - 100% - @{content-horizontal-padding} - @{toc-width} - @{toc-column-gap} * 2)";
+				margin-left: 0;
+				margin-right: ~"calc(-1 * @{bleed-right})";
+				padding-left: 0;
+				padding-right: @bleed-right;
+			}
+
+			// A gadget, such as the bookflap one, can take the right margin with #fw-page-aside.
+			.fw-aside-pinned-clientpref-1
+				body:not(.fw-wide-content)
+				.fw-page:has(> .fw-page-aside:not(:empty))
+				& {
+				margin-right: 0;
+				padding-right: 0;
+			}
 		}
 	}
+}
+
+// Other wide tables scroll inside the text column, as in Minerva. :where() lets template styles
+// win; infoboxes would show their top border above the caption as blocks.
+:where(.mw-parser-output)
+	table:where(:not(.wikitable, .infobox, [width], table table)) {
+	display: block;
+	width: -moz-fit-content;
+	width: fit-content;
+	max-width: 100%;
+	overflow-x: auto;
+	.scrollShadows();
 }
 
 // 100vw counts a classic scrollbar, which would let those tables reach under it and scroll the page

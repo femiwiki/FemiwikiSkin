@@ -451,6 +451,20 @@
 	}
 }
 
+// A shadow on a side that has more to scroll to. The covers move with the content and hide it at
+// either end, so it needs a transparent content, such as cells without a background.
+.scrollShadows() {
+	background:
+		linear-gradient(to right, @background-color-base 30%, transparent) left /
+			3rem 100% no-repeat local,
+		linear-gradient(to left, @background-color-base 30%, transparent) right /
+			3rem 100% no-repeat local,
+		linear-gradient(to right, rgba(128, 128, 128, 0.35), transparent) left /
+			0.75rem 100% no-repeat scroll,
+		linear-gradient(to left, rgba(128, 128, 128, 0.35), transparent) right /
+			0.75rem 100% no-repeat scroll;
+}
+
 // A wide table runs on into the page margins and scrolls over them, starting and ending in line
 // with the text (https://github.com/femiwiki/FemiwikiSkin/issues/692).
 .bleedingTable( @bleed-left; @bleed-right ) {
