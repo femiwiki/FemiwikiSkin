@@ -421,6 +421,19 @@ body.mw-hide-empty-elt .mw-empty-elt {
 	}
 }
 
+// Any other table of the content scrolls sideways when it is wider than the text column, as in
+// Minerva, instead of running off the screen. :where() keeps this below any rule of a template or
+// a page, such as the width of a box. Infoboxes are narrow by design and would show their border
+// above the caption as blocks. A table with a width attribute keeps that width.
+:where(.mw-parser-output)
+	table:where(:not(.wikitable, .infobox, [width], table table)) {
+	display: block;
+	width: -moz-fit-content;
+	width: fit-content;
+	max-width: 100%;
+	overflow-x: auto;
+}
+
 // 100vw counts a classic scrollbar, which would let those tables reach under it and scroll the page
 // sideways
 .fw-page {
