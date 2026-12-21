@@ -1,14 +1,25 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
+	"skinname-femiwiki": "Femiwiki",
+	"femiwiki-desc": "Femiwiki جلد",
 	"skin-femiwiki-page-menu-tooltip": "مینیو",
+	"skin-femiwiki-main-menu-tooltip": "مرکزی فہرست",
+	"skin-femiwiki-jump-to-content": "مواد تے ونڄو",
 	"skin-femiwiki-toc-top": "چوٹی",
+	"skin-femiwiki-toc-close": "مواد دی فہرست بند کرو",
 	"skin-femiwiki-pin-hide": "لُکاؤ",
+	"skin-femiwiki-pin-show": "پاسے تے گھنو",
 	"skin-femiwiki-search-close": "ڳولݨ بند کرو",
+	"skin-femiwiki-share-tooltip": "ایہ مضمون ونڈو",
 	"skin-femiwiki-share-dismiss": "مکاؤ",
 	"skin-femiwiki-share-twitter": "ٹویٹر",
-	"skin-femiwiki-special-nav-label": "متعلقہ صفحے"
+	"prefs-femiwiki-large-elements-label": "وݙے عنصر ورتو",
+	"prefs-femiwiki-large-elements-help": "ایہہ چوݨ تہاکوں وݙے عنصراں دی پیشگی جھلک ویکھݨ ݙیندی ہے۔ سکرین تے موجود عنصر وݙے عنصراں نال بدل ݙتے ویسن۔",
+	"skin-femiwiki-special-nav-label": "متعلقہ صفحے",
+	"skin-femiwiki-special-nav-close": "متعلقہ صفحے بند کرو"
 }
