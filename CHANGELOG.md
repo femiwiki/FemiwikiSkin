@@ -2,6 +2,18 @@
 
 Versions and bullets are arranged chronologically from latest to oldest.
 
+## [6.7.0](https://github.com/femiwiki/FemiwikiSkin/compare/v6.6.0...v6.7.0) (2026-12-22)
+
+
+### Features
+
+* **i18n:** Localisation updates from https://translatewiki.net. ([#1295](https://github.com/femiwiki/FemiwikiSkin/issues/1295)) ([8a76125](https://github.com/femiwiki/FemiwikiSkin/commit/8a761256bcf1b3931435ab3fe7ad6931587ffe36))
+
+
+### Bug Fixes
+
+* scroll wide tables without the wikitable class ([#1292](https://github.com/femiwiki/FemiwikiSkin/issues/1292)) ([ea69e61](https://github.com/femiwiki/FemiwikiSkin/commit/ea69e612474b7ba2ae430b15a4bbf624c7441d20))
+
 ## [6.6.0](https://github.com/femiwiki/FemiwikiSkin/compare/v6.5.0...v6.6.0) (2026-12-14)
 
 
